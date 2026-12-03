@@ -22,7 +22,7 @@ public class MapActivity extends AppCompatActivity {
         FrameLayout layout = new FrameLayout(this);
 
         TextView title = new TextView(this);
-        title.setText("This is Map Activity 1");
+        title.setText("This is Map Activity");
         title.setTextSize(24);
         title.setGravity(Gravity.CENTER);
 
