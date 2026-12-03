@@ -11,6 +11,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.UPark">
+
+
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".PurchaseActivity" android:exported="false" />
+        <activity android:name=".MapActivity" android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
