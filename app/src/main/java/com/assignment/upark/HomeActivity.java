@@ -22,7 +22,7 @@ public class HomeActivity extends AppCompatActivity {
         FrameLayout layout = new FrameLayout(this);
 
         TextView title = new TextView(this);
-        title.setText("This is Home Activity For Michael");
+        title.setText("This is Home Activity");
         title.setTextSize(24);
         title.setGravity(Gravity.CENTER);
 
