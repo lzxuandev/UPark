@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "661512643880",
+    "project_id": "upark-87223",
+    "storage_bucket": "upark-87223.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:661512643880:android:4d32901842fd40ec9b9c1d",
+        "android_client_info": {
+          "package_name": "com.assignment.upark"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPdff1LDLugwbIrLolH_Z_eW9LGE3hHM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
