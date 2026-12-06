@@ -20,6 +20,9 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.assignment.upark.utils.ValidationUtils;
 
 public class UserRepository {
 
@@ -29,6 +32,115 @@ public class UserRepository {
 
     private static final ExecutorService executor =
             Executors.newSingleThreadExecutor();
+
+
+
+    // Atomically update user profile and vehicle information
+    public Task<Void> saveProfileChanges(
+            String expectedUid,
+            String fullName,
+            String phone,
+            String plateNumber,
+            boolean profileChanged,
+            boolean vehicleChanged) {
+
+        FirebaseUser currentUser = auth.getCurrentUser();
+
+        if (currentUser == null
+                || !currentUser.getUid().equals(expectedUid)
+                || !currentUser.isEmailVerified()) {
+            return Tasks.forException(new IllegalStateException("Invalid user session."));
+        }
+
+        String uid = currentUser.getUid();
+
+        String normalizedName = fullName.trim();
+        String normalizedPhone = phone.trim();
+        String normalizedPlate = ValidationUtils.normalizePlateNumber(plateNumber);
+
+        // Validate personal information
+        if (profileChanged) {
+            if (!ValidationUtils.isValidFullName(normalizedName)
+                    || normalizedName.length() > 100
+                    || !ValidationUtils.isValidPhone(normalizedPhone)
+                    || normalizedPhone.length() > 20) {
+
+                return Tasks.forException(new IllegalArgumentException("Invalid personal information."));
+            }
+        }
+
+        // Validate vehicle information
+        if (vehicleChanged && !normalizedPlate.matches("[A-Z0-9]{1,15}")) {
+            return Tasks.forException(new IllegalArgumentException("Invalid plate number."));
+        }
+
+        if (!profileChanged && !vehicleChanged) {
+            return Tasks.forResult(null);
+        }
+
+        DocumentReference userRef = firestore.collection("users").document(uid);
+        DocumentReference vehicleRef = firestore.collection("vehicles").document(uid);
+
+        return firestore.runTransaction(transaction -> {
+
+            if (!uid.equals(getCurrentUid())) {
+                throw new FirebaseFirestoreException(
+                        "User session changed.",
+                        FirebaseFirestoreException.Code.UNAUTHENTICATED);
+            }
+
+            // Perform all reads before writes
+            DocumentSnapshot userSnapshot = transaction.get(userRef);
+
+            if (!userSnapshot.exists()) {
+                throw new FirebaseFirestoreException(
+                        "User profile not found.",
+                        FirebaseFirestoreException.Code.NOT_FOUND);
+            }
+
+            if (!User.ROLE_STUDENT.equals(userSnapshot.getString("role"))) {
+                throw new FirebaseFirestoreException(
+                        "Unsupported account role.",
+                        FirebaseFirestoreException.Code.PERMISSION_DENIED);
+            }
+
+            DocumentSnapshot vehicleSnapshot = null;
+
+            if (vehicleChanged) {
+                vehicleSnapshot = transaction.get(vehicleRef);
+            }
+
+            // Update personal information
+            if (profileChanged) {
+                Map<String, Object> userUpdates = new HashMap<>();
+
+                userUpdates.put("fullName", normalizedName);
+                userUpdates.put("phone", normalizedPhone);
+                userUpdates.put("updatedAt", FieldValue.serverTimestamp());
+
+                transaction.update(userRef, userUpdates);
+            }
+
+            // Create or update vehicle
+            if (vehicleChanged) {
+                Map<String, Object> vehicleUpdates = new HashMap<>();
+
+                vehicleUpdates.put("plateNumber", normalizedPlate);
+                vehicleUpdates.put("updatedAt", FieldValue.serverTimestamp());
+
+                if (vehicleSnapshot.exists()) {
+                    transaction.update(vehicleRef, vehicleUpdates);
+                } else {
+                    vehicleUpdates.put("createdAt", FieldValue.serverTimestamp());
+
+                    transaction.set(vehicleRef, vehicleUpdates);
+                }
+            }
+
+            return null;
+        });
+    }
+
 
     public UserRepository(Context context) {
         auth = FirebaseAuth.getInstance();

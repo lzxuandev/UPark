@@ -34,6 +34,12 @@
         android:text="Open Home Activity" />
 
     <Button
+        android:id="@+id/btnProfile"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:text="Open Profile Activity" />
+
+    <Button
         android:id="@+id/btnPurchase"
         android:layout_width="240dp"
         android:layout_height="wrap_content"
