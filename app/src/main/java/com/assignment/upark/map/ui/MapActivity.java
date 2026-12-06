@@ -31,12 +31,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.assignment.upark.map.network.OsrmClient;
 import com.assignment.upark.map.network.OsrmModels;
 
-import com.assignment.upark.BuildConfig;
+
 import com.assignment.upark.R;
 import com.assignment.upark.map.data.CampusData;
 import com.assignment.upark.map.model.Destination;
-import com.assignment.upark.map.network.RoutesClient;
-import com.assignment.upark.map.network.RoutesModels;
+
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
@@ -72,8 +71,7 @@ import retrofit2.Response;
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final String TAG = "UParkMap";
-    private static final String FIELD_MASK =
-            "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline";
+
     private static final LatLng UTAR_KAMPAR = new LatLng(4.3385, 101.1405);
 
     private GoogleMap map;
@@ -373,23 +371,6 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         btnNavigate.setText("Start navigation");
     }
 
-    private void logError(Response<?> response) {
-        try {
-            if (response.errorBody() != null) {
-                Log.e(TAG, "Routes error " + response.code() + ": " + response.errorBody().string());
-            }
-        } catch (IOException e) {
-            Log.e(TAG, "Could not read error body", e);
-        }
-    }
-    private String readError(Response<?> response) {
-        try {
-            if (response.errorBody() != null) return response.errorBody().string();
-        } catch (IOException e) {
-            return "Could not read error body";
-        }
-        return "No error message returned";
-    }
     // ---------------------------------------------------------------- helpers
 
     private String formatDistance(int meters) {
