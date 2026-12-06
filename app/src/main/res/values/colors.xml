@@ -2,11 +2,4 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-
-
-    <color name="upark_navy">#14213D</color>
-    <color name="upark_red">#C8102E</color>
-    <color name="upark_paper">#FAF6EF</color>
-    <color name="upark_ink_soft">#6B7280</color>
-    <color name="upark_line">#E5DED2</color>
 </resources>
