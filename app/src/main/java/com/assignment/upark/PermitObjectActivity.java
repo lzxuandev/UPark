@@ -3,8 +3,9 @@ package com.assignment.upark;
 import java.util.Date;
 import java.util.UUID;
 
-public class PermitObjectActivity {
 //  to create a permit object
+public class PermitObjectActivity {
+//  Permit's attributes, declared as variables
     public static final String TYPE_SHORT="SHORT-TERM";
     public static final String TYPE_LONG="LONG-TERM";
     public static final String STATUS_ACTIVE="ACTIVE";
@@ -42,6 +43,7 @@ public class PermitObjectActivity {
         return STATUS_ACTIVE.equals(permitStatus)?"ACTIVE":"PENDING";
     }
 
+//  To get and set all permit object's variables
     public void setPermitId(String permitId){
         this.permitId=permitId;
     }
