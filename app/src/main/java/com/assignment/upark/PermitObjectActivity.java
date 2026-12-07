@@ -23,7 +23,7 @@ public class PermitObjectActivity {
     private String vehicleId="";
     private String vehiclePlate="";
     private Date startDate=new Date();
-    private Date endDate=new Date();
+    private Date expiryDate=new Date();
     private long priceCents;
 
 //  Constructor to create object
@@ -35,7 +35,7 @@ public class PermitObjectActivity {
     public String getDisplayStatus(){
         Date currentDate=new Date();
         if (STATUS_REVOKED.equals(permitStatus)) return "EXPIRED";
-        if (endDate!=null && currentDate.after(endDate)) return "EXPIRED";
+        if (expiryDate!=null && currentDate.after(expiryDate)) return "EXPIRED";
         if (STATUS_PENDING.equals(permitStatus)|| STATUS_UNPAID.equals(paymentStatus)){
             return "PENDING";
         }
@@ -100,11 +100,11 @@ public class PermitObjectActivity {
         return startDate;
     }
 
-    public void setEndDate(Date endDate){
-        this.endDate=endDate;
+    public void setExpiryDate(Date endDate){
+        this.expiryDate=endDate;
     }
-    public Date getEndDate(){
-        return endDate;
+    public Date getExpiryDate(){
+        return expiryDate;
     }
 
     public void setPriceCents(Long priceCents) {
