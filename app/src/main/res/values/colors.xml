@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand Colors -->
+    <color name="blue">#2563EB</color>
+    <color name="blue_dark">#1D4ED8</color>
+    <color name="blue_light">#DBEAFE</color>
+    <color name="navy">#0F172A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- UI Colors -->
+    <color name="background">#F1F5F9</color>
+    <color name="card_background">@color/white</color>
+    <color name="border">#E2E8F0</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">@color/navy</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+
+    <!-- Status Colors -->
+    <color name="green">#16A34A</color>
+    <color name="green_light">#DCFCE7</color>
+    <color name="red">#DC2626</color>
+    <color name="red_light">#FEE2E2</color>
+    <color name="orange">#F59E0B</color>
+    <color name="orange_light">#FEF3C7</color>
+
+    <!-- Semantic Colors -->
+    <color name="primary">@color/blue</color>
+    <color name="primary_dark">@color/blue_dark</color>
+    <color name="primary_light">@color/blue_light</color>
+    <color name="surface">@color/card_background</color>
+    <color name="success">@color/green</color>
+    <color name="error">@color/red</color>
+    <color name="warning">@color/orange</color>
+
+    <!-- Map module (aliases to the shared palette) -->
+    <color name="upark_navy">@color/navy</color>
+    <color name="upark_red">@color/primary</color>
+    <color name="upark_paper">@color/white</color>
+    <color name="upark_ink_soft">@color/text_secondary</color>
+    <color name="upark_line">@color/border</color>
+
 </resources>
