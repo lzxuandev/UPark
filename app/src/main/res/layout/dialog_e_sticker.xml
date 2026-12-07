@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="UPark Digital E-Sticker"
+        android:textColor="#111111"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="#69F0AE"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="4dp"
+        android:text="ACTIVE PERMIT"
+        android:textColor="#004D40"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/ivQrCode"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginVertical="16dp"
+        android:contentDescription="E-Sticker QR Code"
+        android:src="@drawable/ic_qr_prototype" />
+
+    <TextView
+        android:id="@+id/tvStickerPlate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ABC1234"
+        android:textColor="#111111"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStickerOwner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Holder: Jonathan"
+        android:textColor="#444444"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvStickerExpiry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Valid Until: 31 December 2026"
+        android:textColor="#666666"
+        android:textSize="13sp" />
+
+</LinearLayout>

@@ -17,6 +17,7 @@
         <activity android:name=".HomeActivity" android:exported="false" />
         <activity android:name=".PurchaseActivity" android:exported="false" />
         <activity android:name=".MapActivity" android:exported="false" />
+        <activity android:name=".TopUpActivity" android:exported="false" />
 
         <activity
             android:name=".MainActivity"
