@@ -36,4 +36,11 @@
     <color name="error">@color/red</color>
     <color name="warning">@color/orange</color>
 
+    <!-- Map module (aliases to the shared palette) -->
+    <color name="upark_navy">@color/navy</color>
+    <color name="upark_red">@color/primary</color>
+    <color name="upark_paper">@color/white</color>
+    <color name="upark_ink_soft">@color/text_secondary</color>
+    <color name="upark_line">@color/border</color>
+
 </resources>
