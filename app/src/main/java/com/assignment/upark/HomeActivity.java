@@ -18,6 +18,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.assignment.upark.map.ui.MapActivity;
+
 import java.util.Locale;
 
 public class HomeActivity extends AppCompatActivity {
@@ -67,8 +69,9 @@ public class HomeActivity extends AppCompatActivity {
         LinearLayout navMap = findViewById(R.id.navMap);
         LinearLayout navSettings = findViewById(R.id.navSettings);
 
-        // 1. Upper-Right Profile Tap Reaction
-        layoutProfile.setOnClickListener(v -> showProfileDialog());
+        // 1. Upper-Right Profile Tap -> Opens ProfileActivity
+        layoutProfile.setOnClickListener(v ->
+                startActivity(new Intent(HomeActivity.this, ProfileActivity.class)));
 
         // 2. Eye Icon Toggle for Balance Visibility
         btnToggleBalance.setOnClickListener(v -> {
@@ -110,19 +113,6 @@ public class HomeActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setView(dialogView)
                 .setPositiveButton("Close", null)
-                .show();
-    }
-
-    private void showProfileDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle("User Profile")
-                .setMessage("Name: Jonathan\nRole: Student / Staff\nVehicle Plate: ABC1234")
-                .setPositiveButton("Close", null)
-                .setNegativeButton("Log Out", (dialog, which) -> {
-                    Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
-                    startActivity(intent);
-                    finish();
-                })
                 .show();
     }
 

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAFA"
+    android:background="@color/background"
     android:orientation="vertical">
 
     <!-- Scrollable Main Content -->
@@ -23,9 +24,9 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -37,15 +38,16 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="UPark"
-                        android:textColor="#444444"
-                        android:textSize="14sp" />
+                        android:textColor="@color/primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvWelcome"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Welcome back Jonathan!"
-                        android:textColor="#111111"
+                        android:textColor="@color/text_primary"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
@@ -53,7 +55,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Student / Staff Dashboard"
-                        android:textColor="#555555"
+                        android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -70,17 +72,18 @@
                     android:padding="4dp">
 
                     <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
                         android:contentDescription="Profile"
-                        android:src="@android:drawable/ic_menu_myplaces" />
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="@color/primary" />
 
                     <TextView
                         android:id="@+id/tvProfileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Jonathan"
-                        android:textColor="#111111"
+                        android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -105,7 +108,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Total Asset"
-                        android:textColor="#222222"
+                        android:textColor="@color/text_secondary"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -117,7 +120,8 @@
                         android:clickable="true"
                         android:contentDescription="Toggle Balance"
                         android:focusable="true"
-                        android:src="@android:drawable/ic_menu_view" />
+                        android:src="@android:drawable/ic_menu_view"
+                        app:tint="@color/text_secondary" />
 
                     <View
                         android:layout_width="0dp"
@@ -128,7 +132,8 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="Wallet Icon"
-                        android:src="@android:drawable/ic_menu_agenda" />
+                        android:src="@android:drawable/ic_menu_agenda"
+                        app:tint="@color/primary" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -144,7 +149,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="RM 75.00"
-                        android:textColor="#111111"
+                        android:textColor="@color/text_primary"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -152,10 +157,10 @@
                         android:id="@+id/btnTopUp"
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
-                        android:backgroundTint="#FFFFFF"
+                        android:backgroundTint="@color/primary"
                         android:text="+ Top Up"
                         android:textAllCaps="false"
-                        android:textColor="#111111"
+                        android:textColor="@color/white"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -183,18 +188,18 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Parking Permit (Short/Long)"
-                        android:textColor="#222222"
-                        android:textSize="15sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/tvPermitStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="#69F0AE"
+                        android:background="@drawable/bg_status_active"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="3dp"
                         android:text="Active"
-                        android:textColor="#004D40"
+                        android:textColor="@color/green"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -211,7 +216,8 @@
                         android:layout_height="36dp"
                         android:layout_marginEnd="12dp"
                         android:contentDescription="Vehicle Icon"
-                        android:src="@android:drawable/ic_menu_directions" />
+                        android:src="@android:drawable/ic_menu_directions"
+                        app:tint="@color/primary" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -224,7 +230,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="ABC1234"
-                            android:textColor="#111111"
+                            android:textColor="@color/text_primary"
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
@@ -233,7 +239,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Valid Until: 31 December 2026"
-                            android:textColor="#555555"
+                            android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -241,7 +247,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="&gt;"
-                        android:textColor="#222222"
+                        android:textColor="@color/text_secondary"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -253,7 +259,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:text="Functions"
-                android:textColor="#111111"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -289,13 +295,14 @@
                             android:layout_height="24dp"
                             android:layout_marginBottom="4dp"
                             android:contentDescription="Find Parking"
-                            android:src="@android:drawable/ic_dialog_map" />
+                            android:src="@android:drawable/ic_dialog_map"
+                            app:tint="@color/primary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Find Parking"
-                            android:textColor="#111111"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -303,7 +310,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Parking Availability"
-                            android:textColor="#555555"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
 
@@ -311,7 +318,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="&gt;"
-                        android:textColor="#222222"
+                        android:textColor="@color/text_secondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -341,13 +348,14 @@
                             android:layout_height="24dp"
                             android:layout_marginBottom="4dp"
                             android:contentDescription="Buy Permit"
-                            android:src="@android:drawable/ic_menu_add" />
+                            android:src="@android:drawable/ic_menu_add"
+                            app:tint="@color/primary" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Buy Permit"
-                            android:textColor="#111111"
+                            android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -355,7 +363,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Short / Long"
-                            android:textColor="#555555"
+                            android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
                     </LinearLayout>
 
@@ -363,13 +371,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="&gt;"
-                        android:textColor="#222222"
+                        android:textColor="@color/text_secondary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Row 2: My E-Sticker (My Vehicles removed as requested) -->
+            <!-- Row 2: My E-Sticker -->
             <LinearLayout
                 android:id="@+id/cardMyESticker"
                 android:layout_width="match_parent"
@@ -386,7 +394,8 @@
                     android:layout_height="28dp"
                     android:layout_marginEnd="12dp"
                     android:contentDescription="E-Sticker"
-                    android:src="@android:drawable/ic_menu_gallery" />
+                    android:src="@android:drawable/ic_menu_gallery"
+                    app:tint="@color/primary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -398,7 +407,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="My E-Sticker"
-                        android:textColor="#111111"
+                        android:textColor="@color/text_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
@@ -406,7 +415,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Display QR Code"
-                        android:textColor="#555555"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -414,7 +423,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="&gt;"
-                    android:textColor="#222222"
+                    android:textColor="@color/text_secondary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -422,7 +431,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar: Homepage, Map, Settings (E-Wallet removed) -->
+    <!-- Bottom Navigation Bar: Homepage, Map, Settings -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -431,7 +440,7 @@
         android:orientation="horizontal"
         android:paddingVertical="8dp">
 
-        <!-- Homepage -->
+        <!-- Homepage (Active Tab) -->
         <LinearLayout
             android:id="@+id/navHome"
             android:layout_width="0dp"
@@ -446,13 +455,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="Homepage"
-                android:src="@android:drawable/ic_menu_today" />
+                android:src="@android:drawable/ic_menu_today"
+                app:tint="@color/primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Homepage"
-                android:textColor="#111111"
+                android:textColor="@color/primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -472,13 +482,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="Map"
-                android:src="@android:drawable/ic_dialog_map" />
+                android:src="@android:drawable/ic_dialog_map"
+                app:tint="@color/text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Map"
-                android:textColor="#111111"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -498,13 +509,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="Settings"
-                android:src="@android:drawable/ic_menu_preferences" />
+                android:src="@android:drawable/ic_menu_preferences"
+                app:tint="@color/text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Settings"
-                android:textColor="#111111"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
