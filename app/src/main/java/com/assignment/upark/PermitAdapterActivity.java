@@ -40,29 +40,29 @@ public class PermitAdapterActivity extends RecyclerView.Adapter<PermitAdapterAct
     //to get the permit depending on its position, and fill the textview with the permit's info
     @Override
     public void onBindViewHolder(@NonNull PermitHolder holder, int position){
-        PermitObjectActivity permit=items.get(position);
+        PermitObjectActivity permit = items.get(position);
 
         holder.plate.setText(permit.getVehiclePlate());
         holder.status.setText(permit.getDisplayStatus());
 
-        if(PermitObjectActivity.TYPE_SHORT.equals(permit.getPermitType())){
-            holder.status.setText("Short-Term Permit");
-        } else if(PermitObjectActivity.TYPE_LONG.equals(permit.getPermitType())){
-            holder.status.setText("Long-Term Permit");
-        } else{
-            holder.status.setText("Permit Type Unavailable");
+        String type = permit.getPermitType();
+        if (PermitObjectActivity.TYPE_SHORT.equals(type)) {
+            holder.permitType.setText("Daily Permit");
+        } else if (PermitObjectActivity.TYPE_SHORT_SEM.equals(type)) {
+            holder.permitType.setText("Short Semester Permit (7 weeks)");
+        } else if (PermitObjectActivity.TYPE_LONG.equals(type)) {
+            holder.permitType.setText("Long Semester Permit (14 weeks)");
+        } else {
+            holder.permitType.setText("Permit Type Unavailable");
         }
-        Date expiryDate=permit.getExpiryDate();
 
-        if(expiryDate==null){
+        Date expiryDate = permit.getExpiryDate();
+        if (expiryDate == null) {
             holder.expiry.setText("Expiry Date Unavailable");
-        }else{
-            String dateFormat=new SimpleDateFormat(
-                    "d MMM yyyy",
-                    Locale.getDefault()
-            ).format(expiryDate);
-
-            holder.expiry.setText("Expires: "+dateFormat);
+        } else {
+            String dateFormat = new SimpleDateFormat("d MMM yyyy", Locale.getDefault())
+                    .format(expiryDate);
+            holder.expiry.setText("Expires: " + dateFormat);
         }
     }
 
