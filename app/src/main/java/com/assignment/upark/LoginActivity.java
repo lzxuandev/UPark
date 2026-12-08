@@ -24,6 +24,9 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseUser;
 
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
+
 public class LoginActivity extends AppCompatActivity {
 
     private FirebaseAuth auth;
@@ -63,6 +66,24 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(LoginActivity.this, RegisterActivity.class)));
 
         findViewById(R.id.tvForgotPassword).setOnClickListener(v -> resetPassword());
+
+        ColorStateList strokeColors = new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{android.R.attr.state_focused},
+                        new int[]{android.R.attr.state_hovered},
+                        new int[]{}
+                },
+                new int[]{
+                        ContextCompat.getColor(this, R.color.border),
+                        ContextCompat.getColor(this, R.color.primary),
+                        ContextCompat.getColor(this, R.color.text_secondary),
+                        ContextCompat.getColor(this, R.color.text_secondary)
+                }
+        );
+
+        emailLayout.setBoxStrokeColorStateList(strokeColors);
+        passwordLayout.setBoxStrokeColorStateList(strokeColors);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -300,6 +321,8 @@ public class LoginActivity extends AppCompatActivity {
 
         progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
 
+        emailLayout.setEnabled(!loading);
+        passwordLayout.setEnabled(!loading);
         etEmail.setEnabled(!loading);
         etPassword.setEnabled(!loading);
 

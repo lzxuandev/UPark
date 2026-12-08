@@ -1,6 +1,8 @@
 package com.assignment.upark;
 
 import android.os.Bundle;
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.widget.ProgressBar;
 
@@ -57,6 +59,30 @@ public class RegisterActivity extends AppCompatActivity {
         repository = new UserRepository(this);
 
         initializeViews();
+
+        ColorStateList strokeColors = new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{android.R.attr.state_focused},
+                        new int[]{android.R.attr.state_hovered},
+                        new int[]{}
+                },
+                new int[]{
+                        ContextCompat.getColor(this, R.color.border),
+                        ContextCompat.getColor(this, R.color.primary),
+                        ContextCompat.getColor(this, R.color.text_secondary),
+                        ContextCompat.getColor(this, R.color.text_secondary)
+                }
+        );
+
+        fullNameLayout.setBoxStrokeColorStateList(strokeColors);
+        emailLayout.setBoxStrokeColorStateList(strokeColors);
+        utarIdLayout.setBoxStrokeColorStateList(strokeColors);
+        phoneLayout.setBoxStrokeColorStateList(strokeColors);
+        plateNumberLayout.setBoxStrokeColorStateList(strokeColors);
+        passwordLayout.setBoxStrokeColorStateList(strokeColors);
+        confirmPasswordLayout.setBoxStrokeColorStateList(strokeColors);
+
 
         findViewById(R.id.tvBack).setOnClickListener(v -> finish());
         findViewById(R.id.tvLogin).setOnClickListener(v -> finish());
@@ -284,6 +310,13 @@ public class RegisterActivity extends AppCompatActivity {
 
         progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
 
+        fullNameLayout.setEnabled(!loading);
+        emailLayout.setEnabled(!loading);
+        utarIdLayout.setEnabled(!loading);
+        phoneLayout.setEnabled(!loading);
+        plateNumberLayout.setEnabled(!loading);
+        passwordLayout.setEnabled(!loading);
+        confirmPasswordLayout.setEnabled(!loading);
         etFullName.setEnabled(!loading);
         etEmail.setEnabled(!loading);
         etUtarId.setEnabled(!loading);
