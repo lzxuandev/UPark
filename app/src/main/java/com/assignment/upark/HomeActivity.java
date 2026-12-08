@@ -216,7 +216,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private void applyUserToUi(User user) {
         currentUserName = user.getFullName();
-        tvWelcome.setText("Welcome back " + currentUserName + "!");
+        tvWelcome.setText("Welcome back!");
 
         String[] nameParts = currentUserName.trim().split("\\s+");
         tvProfileName.setText(nameParts[0]);
