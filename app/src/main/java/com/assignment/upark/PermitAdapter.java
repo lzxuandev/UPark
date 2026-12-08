@@ -18,14 +18,13 @@ public class PermitAdapter extends RecyclerView.Adapter<PermitAdapter.PermitHold
 
         private final List<PermitObjectActivity> items = new ArrayList<>();
 
-        //To add all items(permits infomations) into a permit
+        //Displays one activity_permit_items.xml card for each permit
+
         public void setPermits(List<PermitObjectActivity> permits){
             items.clear();
-
             if (permits != null){
                 items.addAll(permits);
             }
-
             notifyDataSetChanged();
         }
 
@@ -48,8 +47,10 @@ public class PermitAdapter extends RecyclerView.Adapter<PermitAdapter.PermitHold
 
             if(PermitObjectActivity.TYPE_SHORT.equals(permit.getPermitType())){
                 holder.status.setText("Short-Term Permit");
-            } else {
+            } else if(PermitObjectActivity.TYPE_LONG.equals(permit.getPermitType())){
                 holder.status.setText("Long-Term Permit");
+            } else{
+                holder.status.setText("Permit Type Unavailable");
             }
             Date expiryDate=permit.getExpiryDate();
 
