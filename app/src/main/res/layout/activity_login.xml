@@ -16,16 +16,14 @@
         android:padding="24dp">
 
         <!-- App Logo Placeholder -->
-        <TextView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+        <!-- App Logo -->
+        <ImageView
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:layout_marginTop="40dp"
-            android:background="@color/primary"
-            android:gravity="center"
-            android:text="P"
-            android:textColor="@color/white"
-            android:textSize="40sp"
-            android:textStyle="bold" />
+            android:contentDescription="UPark logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/logo_upark" />
 
         <!-- App Name -->
         <TextView
