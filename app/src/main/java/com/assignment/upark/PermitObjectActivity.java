@@ -6,6 +6,7 @@ import java.util.UUID;
 public class PermitObjectActivity {
     public static final String TYPE_SHORT = "SHORT-TERM";
     public static final String TYPE_LONG = "LONG-TERM";
+    public static final String TYPE_SHORT_SEM = "short_sem";
     public static final String STATUS_ACTIVE = "ACTIVE";
     public static final String STATUS_PENDING = "PENDING";
     public static final String STATUS_EXPIRED = "EXPIRED";
