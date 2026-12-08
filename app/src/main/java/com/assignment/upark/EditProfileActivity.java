@@ -26,6 +26,9 @@ import androidx.activity.OnBackPressedCallback;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
+
 public class EditProfileActivity extends AppCompatActivity {
 
     private SessionManager sessionManager;
@@ -368,6 +371,28 @@ public class EditProfileActivity extends AppCompatActivity {
         repository = new UserRepository(this);
 
         initializeViews();
+
+        // Apply consistent input outline colors
+        ColorStateList strokeColors = new ColorStateList(
+                new int[][]{
+                        new int[]{-android.R.attr.state_enabled},
+                        new int[]{android.R.attr.state_focused},
+                        new int[]{android.R.attr.state_hovered},
+                        new int[]{}
+                },
+                new int[]{
+                        ContextCompat.getColor(this, R.color.border),
+                        ContextCompat.getColor(this, R.color.primary),
+                        ContextCompat.getColor(this, R.color.text_secondary),
+                        ContextCompat.getColor(this, R.color.text_secondary)
+                }
+        );
+
+        fullNameLayout.setBoxStrokeColorStateList(strokeColors);
+        phoneLayout.setBoxStrokeColorStateList(strokeColors);
+        plateNumberLayout.setBoxStrokeColorStateList(strokeColors);
+
+
         initializeListeners();
     }
 

@@ -105,7 +105,15 @@
                         app:boxCornerRadiusTopStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
-                        app:boxCornerRadiusBottomEnd="12dp">
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        android:textColorHint="@color/text_secondary"
+                        app:hintTextColor="@color/primary"
+                        app:errorTextColor="@color/error"
+                        app:helperTextTextColor="@color/text_secondary"
+                        app:boxStrokeWidth="1.5dp"
+                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeErrorColor="@color/error"
+                        app:boxStrokeColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etFullName"
@@ -114,7 +122,8 @@
                             android:inputType="textPersonName|textCapWords"
                             android:textColor="@color/text_primary"
                             android:singleLine="true"
-                            tools:text="Student Name" />
+                            tools:text="Student Name"
+                            android:textColorHint="@color/text_secondary" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -132,7 +141,15 @@
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:endIconMode="custom"
                         app:endIconDrawable="@drawable/ic_lock"
-                        app:endIconTint="@color/text_hint">
+                        app:endIconTint="@color/text_secondary"
+                        android:textColorHint="@color/text_secondary"
+                        app:hintTextColor="@color/primary"
+                        app:errorTextColor="@color/error"
+                        app:helperTextTextColor="@color/text_secondary"
+                        app:boxStrokeWidth="1.5dp"
+                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeErrorColor="@color/error"
+                        app:boxStrokeColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etEmail"
@@ -145,7 +162,8 @@
                             android:inputType="none"
                             android:textColor="@color/text_secondary"
                             android:singleLine="true"
-                            tools:text="student@1utar.my" />
+                            tools:text="student@1utar.my"
+                            android:textColorHint="@color/text_secondary" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -163,7 +181,15 @@
                         app:boxCornerRadiusBottomEnd="12dp"
                         app:endIconMode="custom"
                         app:endIconDrawable="@drawable/ic_lock"
-                        app:endIconTint="@color/text_hint">
+                        app:endIconTint="@color/text_secondary"
+                        android:textColorHint="@color/text_secondary"
+                        app:hintTextColor="@color/primary"
+                        app:errorTextColor="@color/error"
+                        app:helperTextTextColor="@color/text_secondary"
+                        app:boxStrokeWidth="1.5dp"
+                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeErrorColor="@color/error"
+                        app:boxStrokeColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etUtarId"
@@ -176,7 +202,8 @@
                             android:inputType="none"
                             android:textColor="@color/text_secondary"
                             android:singleLine="true"
-                            tools:text="1234567" />
+                            tools:text="1234567"
+                            android:textColorHint="@color/text_secondary" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -199,7 +226,15 @@
                         app:boxCornerRadiusTopStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
-                        app:boxCornerRadiusBottomEnd="12dp">
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        android:textColorHint="@color/text_secondary"
+                        app:hintTextColor="@color/primary"
+                        app:errorTextColor="@color/error"
+                        app:helperTextTextColor="@color/text_secondary"
+                        app:boxStrokeWidth="1.5dp"
+                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeErrorColor="@color/error"
+                        app:boxStrokeColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPhone"
@@ -208,7 +243,8 @@
                             android:inputType="phone"
                             android:textColor="@color/text_primary"
                             android:singleLine="true"
-                            tools:text="0123456789" />
+                            tools:text="0123456789"
+                            android:textColorHint="@color/text_secondary" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -253,7 +289,15 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusBottomEnd="12dp"
-                        app:helperText="Add or update your vehicle plate number.">
+                        app:helperText="Add or update your vehicle plate number."
+                        android:textColorHint="@color/text_secondary"
+                        app:hintTextColor="@color/primary"
+                        app:errorTextColor="@color/error"
+                        app:helperTextTextColor="@color/text_secondary"
+                        app:boxStrokeWidth="1.5dp"
+                        app:boxStrokeWidthFocused="2dp"
+                        app:boxStrokeErrorColor="@color/error"
+                        app:boxStrokeColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPlateNumber"
@@ -263,7 +307,8 @@
                             android:maxLength="15"
                             android:textColor="@color/text_primary"
                             android:singleLine="true"
-                            tools:text="ABC1234" />
+                            tools:text="ABC1234"
+                            android:textColorHint="@color/text_secondary" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
